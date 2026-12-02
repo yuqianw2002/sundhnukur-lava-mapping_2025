@@ -1,0 +1,21 @@
+# Satellite rasters (about 1.4 GB): re-create with
+#   Rscript scripts/01_download_data.R
+# The small inventories (S1_dates.csv, S2_scenes.csv, study_area.geojson) and the
+# official lava outlines are kept, so the validation data stay fixed even if the
+# NI web service changes.
+data/**/*.tif
+data/tmp/
+
+# Map rasters are rebuilt by run_pipeline.R; tables, figures, the verification
+# report and the manifest are tracked.
+outputs/maps/
+
+# Old quick looks and log from the first download run
+quicklook_*.png
+download_log.txt
+
+# R and system files
+.Rhistory
+.RData
+.Rproj.user/
+.DS_Store

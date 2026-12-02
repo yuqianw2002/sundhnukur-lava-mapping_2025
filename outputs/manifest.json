@@ -1,0 +1,251 @@
+{
+  "project": "ENV751 final project: mapping the 2025 Sundhn<c3><ba>kur lava flows",
+  "generated_at_utc": "2026-12-02T01:15:57Z",
+  "steps": ["tests/testthat.R", "scripts/02_lava_maps.R", "scripts/03_figures.R", "scripts/verify_outputs.R"],
+  "environment": {
+    "R": "4.4.3",
+    "terra": "1.9.1",
+    "yaml": "2.3.10"
+  },
+  "config": {},
+  "headline": {
+    "best_single_map_July": "Sentinel-1 VH, both tracks at 1.5",
+    "F1": 0.4964
+  },
+  "inputs": {
+    "data/S1_VH_track155_linear.tif": {
+      "bytes": 193440850,
+      "md5": "81a34be0a663f806593113929747de74"
+    },
+    "data/S1_VH_track16_linear.tif": {
+      "bytes": 192861583,
+      "md5": "f62e92d1e7671ddd0f747f98eb55da10"
+    },
+    "data/S1_VV_track155_linear.tif": {
+      "bytes": 195320678,
+      "md5": "92071652d2e8fe671b05f02613b8bceb"
+    },
+    "data/S1_VV_track16_linear.tif": {
+      "bytes": 193978010,
+      "md5": "f3d74e600bc943ea72034a9cca1dc95b"
+    },
+    "data/S1_dates.csv": {
+      "bytes": 2700,
+      "md5": "ec4d4069ba0a005dec23ef163f19b8ea"
+    },
+    "data/S2/S2_2025-03-07.tif": {
+      "bytes": 30951500,
+      "md5": "626f8ccb721f2ed7fbc343714246420f"
+    },
+    "data/S2/S2_2025-03-09.tif": {
+      "bytes": 31404021,
+      "md5": "7feec6eb7266b0af3d9c09485385fc94"
+    },
+    "data/S2/S2_2025-04-11.tif": {
+      "bytes": 31275072,
+      "md5": "a9aa195c96935523997b7fb55879fffe"
+    },
+    "data/S2/S2_2025-04-18.tif": {
+      "bytes": 30055548,
+      "md5": "b4d30995b82e499b01c0c0cf251e0e6d"
+    },
+    "data/S2/S2_2025-04-21.tif": {
+      "bytes": 31054670,
+      "md5": "f7d6b6ad7a91538bca3a4b36cff8488b"
+    },
+    "data/S2/S2_2025-04-26.tif": {
+      "bytes": 31437626,
+      "md5": "9eee30aa6a3eb6fe768238f5285e62aa"
+    },
+    "data/S2/S2_2025-05-03.tif": {
+      "bytes": 30042768,
+      "md5": "901621cac5ac79cbd84d923a8c323ddc"
+    },
+    "data/S2/S2_2025-05-11.tif": {
+      "bytes": 31427775,
+      "md5": "d46c48600a9ce86ecdf833c9d79cddc8"
+    },
+    "data/S2/S2_2025-05-13.tif": {
+      "bytes": 29557516,
+      "md5": "9eca7d630f201fba6cec7593b7008ba5"
+    },
+    "data/S2/S2_2025-05-18.tif": {
+      "bytes": 29798317,
+      "md5": "ffac40fe8db6364927f36e97061b76b0"
+    },
+    "data/S2/S2_2025-05-28.tif": {
+      "bytes": 31620099,
+      "md5": "59b66e52bd80fc571a0a101ab9e5af62"
+    },
+    "data/S2/S2_2025-06-02.tif": {
+      "bytes": 31027698,
+      "md5": "00c4cd30c539675538cd1e7eb5f765f5"
+    },
+    "data/S2/S2_2025-06-05.tif": {
+      "bytes": 30683953,
+      "md5": "a108975cf84e25d19ebefc1cb7520184"
+    },
+    "data/S2/S2_2025-06-15.tif": {
+      "bytes": 32147553,
+      "md5": "ee1396f6e7f97ae347e483f0e470b86b"
+    },
+    "data/S2/S2_2025-07-14.tif": {
+      "bytes": 30666736,
+      "md5": "84a8a63797ff7a7eba39b66edcae487a"
+    },
+    "data/S2/S2_2025-07-27.tif": {
+      "bytes": 30876537,
+      "md5": "164f3261bd97de2a0cb8582e74502956"
+    },
+    "data/S2/S2_2025-08-04.tif": {
+      "bytes": 31843256,
+      "md5": "9146e63295baa96dcddfa943ca8450f2"
+    },
+    "data/S2/S2_2025-08-09.tif": {
+      "bytes": 30739385,
+      "md5": "40046ae60232ab57e374aa0ba12453a5"
+    },
+    "data/S2/S2_2025-08-13.tif": {
+      "bytes": 31206273,
+      "md5": "15d19a3b509fc8edb1a75d1135b7a61b"
+    },
+    "data/S2/S2_2025-08-31.tif": {
+      "bytes": 30489536,
+      "md5": "630b274d9549de97772d608dc4946dd2"
+    },
+    "data/S2/S2_2025-09-02.tif": {
+      "bytes": 31051501,
+      "md5": "1a07966857a7bb23e4948559a4e77717"
+    },
+    "data/S2/S2_2025-09-03.tif": {
+      "bytes": 31320283,
+      "md5": "b18a2fd5b0ade6ea8bb2c5660b8d0e45"
+    },
+    "data/S2_scenes.csv": {
+      "bytes": 1166,
+      "md5": "271321247a2ba1be7467dda560215067"
+    },
+    "data/lava_outlines_NI_2021_2025.geojson": {
+      "bytes": 7955951,
+      "md5": "bb7282f9a6cc94e05053355ac664db59"
+    },
+    "data/study_area.geojson": {
+      "bytes": 519,
+      "md5": "a9a7cb0a20d69b72914bdf578e86d96a"
+    },
+    "data/terrain.tif": {
+      "bytes": 16793527,
+      "md5": "e13cb316f596f74776ad188a93c7bfe1"
+    }
+  },
+  "outputs": {
+    "outputs/figures/radar_VH_after_July.png": {
+      "bytes": 1553031,
+      "md5": "bf5a236162592505a1e77fb702441e4e"
+    },
+    "outputs/figures/radar_VH_before_July.png": {
+      "bytes": 1549449,
+      "md5": "07d3ca4dbd0048cbb84e171bb2c23fb3"
+    },
+    "outputs/figures/radar_VH_change_July.png": {
+      "bytes": 499568,
+      "md5": "664dc19f0054c837e4d83b3dc99a553a"
+    },
+    "outputs/figures/result_F1_polarization.png": {
+      "bytes": 103215,
+      "md5": "2b7583503fe99aa63c9a5a2b52a1e692"
+    },
+    "outputs/figures/result_maps_April.png": {
+      "bytes": 252727,
+      "md5": "f1e0874d6d720807547d5bd8496e78c1"
+    },
+    "outputs/figures/result_maps_July.png": {
+      "bytes": 373068,
+      "md5": "110db7abc48900ef8517ec4286d80d57"
+    },
+    "outputs/figures/result_recall_by_ground.png": {
+      "bytes": 100539,
+      "md5": "f12a5d4c53a9a23a9f4b13c1a3e2acb4"
+    },
+    "outputs/figures/swir_2025-07-27.png": {
+      "bytes": 2433652,
+      "md5": "6b1bfef5b556ed16e73b9240838c99fe"
+    },
+    "outputs/figures/swir_2025-08-13.png": {
+      "bytes": 2222053,
+      "md5": "da804d6529b2fc6d36e28ee43348ecfd"
+    },
+    "outputs/figures/truecolor_2025-07-14.png": {
+      "bytes": 3099085,
+      "md5": "d6e303fb4a7fafdb2c9534d0b9541bd8"
+    },
+    "outputs/maps/change_layers.tif": {
+      "bytes": 19529118,
+      "md5": "afd8861ea87d402cce14b67c662d47c1"
+    },
+    "outputs/maps/lava_April_Both_radar_VH_or_optical_darkening.tif": {
+      "bytes": 41775,
+      "md5": "b9b651d2404518ed0347189e1d3d03db"
+    },
+    "outputs/maps/lava_April_Sentinel_1_VH_VV_both_tracks.tif": {
+      "bytes": 36529,
+      "md5": "1c162d8b1f5fa1d5c2e209a892ededd3"
+    },
+    "outputs/maps/lava_April_Sentinel_1_VH_both_tracks.tif": {
+      "bytes": 35101,
+      "md5": "b4c74e3edcaa99b5979f733148605237"
+    },
+    "outputs/maps/lava_April_Sentinel_1_VV_both_tracks.tif": {
+      "bytes": 36667,
+      "md5": "aafbb6248f00b02c33fd00207b3434d7"
+    },
+    "outputs/maps/lava_April_Sentinel_2_before_after_darkening.tif": {
+      "bytes": 51782,
+      "md5": "337a5fed35ed5de28e63b1921f26f354"
+    },
+    "outputs/maps/lava_July_Both_radar_VH_or_optical_darkening.tif": {
+      "bytes": 43161,
+      "md5": "76a362e4ae1b2b4a8a8b8b1741c1c192"
+    },
+    "outputs/maps/lava_July_Sentinel_1_VH_VV_both_tracks.tif": {
+      "bytes": 52191,
+      "md5": "685b46679bdf964c7886c8ac147ab4fc"
+    },
+    "outputs/maps/lava_July_Sentinel_1_VH_both_tracks.tif": {
+      "bytes": 40555,
+      "md5": "dec6925809850957d8df35e2b8fc75a3"
+    },
+    "outputs/maps/lava_July_Sentinel_1_VV_both_tracks.tif": {
+      "bytes": 45573,
+      "md5": "d4346f2f40ad9d284914dab6e4e705f0"
+    },
+    "outputs/maps/lava_July_Sentinel_2_before_after_darkening.tif": {
+      "bytes": 39514,
+      "md5": "84826aeefbd3aafeb49bd7ef93073f51"
+    },
+    "outputs/maps/lava_July_Sentinel_2_hot_spots.tif": {
+      "bytes": 201288,
+      "md5": "987280375e8221ede419c6a5e67a7c7e"
+    },
+    "outputs/tables/accuracy_all.csv": {
+      "bytes": 16269,
+      "md5": "0505c0d3834720d44a71b22a7cc27ba7"
+    },
+    "outputs/tables/accuracy_best.csv": {
+      "bytes": 3022,
+      "md5": "03a5ab48e0ebb2967dce99cf5c798129"
+    },
+    "outputs/tables/dates_used.csv": {
+      "bytes": 716,
+      "md5": "08c098a8c9a5f5a745d2a3cdc55dcf74"
+    },
+    "outputs/tables/recall_by_ground.csv": {
+      "bytes": 2014,
+      "md5": "967f972209ad771e7e8dab888d654a8c"
+    },
+    "outputs/verification_report.md": {
+      "bytes": 1973,
+      "md5": "029155077309d9ed40330c97a4d13692"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+# All settings for the Sundhnúkur 2025 lava pipeline. Scripts read this file;
+# change a value here, not in the code, then rerun: Rscript run_pipeline.R
+
+study_area:
+  bbox: [-22.52, 63.82, -22.30, 63.93]   # lon/lat: xmin, ymin, xmax, ymax
+  crs: "EPSG:32627"                      # UTM 27N
+  res_m: 10
+  period: "2025-03-01/2025-09-15"
+  sea_max_elevation_m: 1                 # land = Copernicus DEM elevation > 1 m
+
+outlines:
+  # Icelandic Institute of Natural History (Náttúrufræðistofnun) WFS
+  wfs: "https://gis.natt.is/geoserver/wfs"
+  layer: "LMI_vektor:goslok_reykjaneselda"
+  file: "data/lava_outlines_NI_2021_2025.geojson"
+  # Records are picked by fid (the Icelandic names have special characters)
+  fid:
+    April: 19            # Sundhnúksgígar VIII, 1 Apr 2025 (Efla)
+    July: 22             # Sundhnúksgígar IX, 16 Jul - 5 Aug 2025 (Efla, mapped 7 Aug)
+    older: [7, 8, 9, 12, 4, 6, 11]   # Sundhnúkur flows Dec 2023 - Dec 2024
+
+eruptions:
+  April:
+    start: "2025-04-01"
+    end: "2025-04-02"
+    radar_before: ["2025-03-01", "2025-03-31"]
+    radar_after: ["2025-04-03", "2025-04-24"]
+    optical_before: "2025-03-09"   # last image before; partly snowy
+    optical_after: "2025-04-18"
+    hot_spot_dates: []             # no clear image during the 1-day eruption
+  July:
+    start: "2025-07-16"
+    end: "2025-08-05"
+    radar_before: ["2025-06-20", "2025-07-15"]
+    radar_after: ["2025-08-06", "2025-08-31"]
+    optical_before: "2025-07-14"
+    optical_after: "2025-08-09"
+    hot_spot_dates: ["2025-07-27", "2025-08-04"]
+
+radar:
+  tracks: [16, 155]               # 16 = ascending, 155 = descending
+  track_labels: ["track 16 (asc)", "track 155 (desc)"]
+  focal_window: 5                 # 5 x 5 mean filter
+  thresholds_db: [1, 1.5, 2, 2.5, 3]
+
+optical:
+  darkening_bands: ["B8A", "B11", "B12"]
+  # Scene Classification Layer classes treated as unusable: no data, saturated,
+  # cloud (8, 9), cirrus (10), snow (11). Sen2Cor calls fresh lava "cloud shadow"
+  # (3) and older lava "water" (6), so those are kept.
+  unusable_scl: [0, 1, 8, 9, 10, 11]
+  thresholds: [0.01, 0.02, 0.03, 0.05, 0.08]
+
+combined:
+  radar_thresholds_db: [1.5, 2, 2.5, 3]
+  optical_thresholds: [0.03, 0.05, 0.08]
+
+figures:
+  # Slide figures (presentation, Nov 2026)
+  slide_truecolor: "2025-07-14"
+  slide_swir: ["2025-07-27", "2025-08-13"]
+  slide_radar_before: ["2025-06-22", "2025-06-28", "2025-07-04", "2025-07-10"]
+  slide_radar_after: ["2025-08-09", "2025-08-15", "2025-08-21", "2025-08-27"]
+  # Result map crops (UTM 27N): xmin, xmax, ymin, ymax
+  crop_July: [432600, 436260, 7085800, 7089900]
+  crop_April: [429600, 431300, 7080900, 7082900]

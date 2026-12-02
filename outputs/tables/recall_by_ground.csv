@@ -1,0 +1,24 @@
+"eruption","sensor","map","threshold","on_old_lava","on_other_ground"
+"April","Sentinel-1","VH, both tracks","3",0.123908296943231,0.0534591194968553
+"April","Sentinel-1","VV, both tracks","2.5",0.181222707423581,0.0471698113207547
+"April","Sentinel-1","VV, track 155 (desc)","3",0.106986899563319,0.00943396226415094
+"April","Sentinel-1","VH, track 155 (desc)","3",0.141921397379913,0.0849056603773585
+"April","Sentinel-1","VH, track 16 (asc)","3",0.174672489082969,0.0628930817610063
+"April","Sentinel-1","VV, track 16 (asc)","3",0.170305676855895,0.0754716981132075
+"April","Sentinel-1","VH/VV, both tracks","2.5",0.0485807860262009,0.059748427672956
+"April","Both","radar VH or optical darkening","2.5 / 0.08",0.213973799126638,0.443396226415094
+"April","Sentinel-1","VH/VV, track 155 (desc)","3",0.0322052401746725,0.157232704402516
+"April","Sentinel-2","before/after darkening","0.03",0.858624454148472,0.638364779874214
+"April","Sentinel-1","VH/VV, track 16 (asc)","3",0.054585152838428,0.00314465408805031
+"July","Both","radar VH or optical darkening","1.5 / 0.08",0.365235153447589,0.815608093085303
+"July","Sentinel-1","VH, both tracks","1.5",0.362993224392188,0.378270214185133
+"July","Sentinel-1","VV, both tracks","1.5",0.322787963332005,0.581709034314089
+"July","Sentinel-1","VH, track 16 (asc)","1.5",0.42018732562774,0.355591788334692
+"July","Sentinel-1","VV, track 155 (desc)","2",0.212684336389,0.511895056696065
+"July","Sentinel-2","before/after darkening","0.05",0.0172379434037465,0.907507596531535
+"July","Sentinel-1","VH, track 155 (desc)","1.5",0.336837385412515,0.437634328911287
+"July","Sentinel-1","VH/VV, both tracks","1.5",0.338182542845755,0.359816200993108
+"July","Sentinel-1","VV, track 16 (asc)","1.5",0.326823435631726,0.364707626176536
+"July","Sentinel-1","VH/VV, track 155 (desc)","2",0.265643682742128,0.238568146446306
+"July","Sentinel-2","hot spots","0",0.227580709445994,0.0830801156155043
+"July","Sentinel-1","VH/VV, track 16 (asc)","2",0.161717815862894,0.235677758837916
