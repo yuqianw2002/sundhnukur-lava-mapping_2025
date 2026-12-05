@@ -148,4 +148,7 @@ lines <- c("# Verification report", "",
            sprintf("| %s | %s | %s |", ifelse(res$pass, "PASS", "**FAIL**"), res$check, res$detail))
 writeLines(lines, "outputs/verification_report.md")
 cat(sprintf("\n%d of %d checks passed. Report: outputs/verification_report.md\n", sum(res$pass), nrow(res)))
-if (!all(res$pass)) quit(status = 1)
+if (!all(res$pass)) {
+  # In RStudio show an error; from the terminal exit with status 1
+  if (interactive()) stop("Some checks failed.") else quit(save = "no", status = 1)
+}

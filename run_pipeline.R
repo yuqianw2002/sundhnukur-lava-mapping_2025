@@ -1,7 +1,8 @@
 # Runs the whole analysis after the data are downloaded:
 #   Rscript run_pipeline.R            tests, maps, figures, verification, manifest (~1 minute)
 #   Rscript run_pipeline.R download   also downloads all data first (adds 10-20 minutes)
-# Run from the final_project/reykjanes/ folder. Stops at the first failing step.
+# In RStudio: open sundhnukur-lava-mapping.Rproj, open this file and click Source.
+# Stops at the first failing step.
 
 args <- commandArgs(trailingOnly = TRUE)
 steps <- c(
@@ -19,7 +20,10 @@ for (s in steps) {
   status <- system2(rscript, s)
   cat(sprintf("---- %s: %s in %.0f s\n", s, if (status == 0) "done" else "FAILED",
               as.numeric(difftime(Sys.time(), t0, units = "secs"))))
-  if (status != 0) quit(save = "no", status = status)
+  if (status != 0) {
+    # In RStudio show an error; from the terminal exit with the step's status
+    if (interactive()) stop(s, " failed. See the messages above.") else quit(save = "no", status = status)
+  }
 }
 
 source("R/setup.R")

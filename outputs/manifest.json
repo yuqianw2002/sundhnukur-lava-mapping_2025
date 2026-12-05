@@ -1,6 +1,6 @@
 {
   "project": "ENV751 final project: mapping the 2025 Sundhn<c3><ba>kur lava flows",
-  "generated_at_utc": "2026-12-02T01:15:57Z",
+  "generated_at_utc": "2026-12-05T21:40:31Z",
   "steps": ["tests/testthat.R", "scripts/02_lava_maps.R", "scripts/03_figures.R", "scripts/verify_outputs.R"],
   "environment": {
     "R": "4.4.3",
@@ -167,6 +167,18 @@
       "bytes": 100539,
       "md5": "f12a5d4c53a9a23a9f4b13c1a3e2acb4"
     },
+    "outputs/figures/steps_1_radar.png": {
+      "bytes": 3095602,
+      "md5": "47e4c7d8071970878479ee4196d0ab68"
+    },
+    "outputs/figures/steps_2_optical.png": {
+      "bytes": 2222712,
+      "md5": "65c22f79b64f1f979255200d96e73f3b"
+    },
+    "outputs/figures/steps_3_hotspots.png": {
+      "bytes": 1307136,
+      "md5": "989c2136703bbe63c4841583f2083c42"
+    },
     "outputs/figures/swir_2025-07-27.png": {
       "bytes": 2433652,
       "md5": "6b1bfef5b556ed16e73b9240838c99fe"
@@ -245,7 +257,7 @@
     },
     "outputs/verification_report.md": {
       "bytes": 1973,
-      "md5": "029155077309d9ed40330c97a4d13692"
+      "md5": "d64a9e607dc28d4bd36e2da803180d91"
     }
   }
 }

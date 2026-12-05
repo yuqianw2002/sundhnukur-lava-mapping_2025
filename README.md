@@ -10,7 +10,22 @@ official lava outlines from the Icelandic Institute of Natural History.
 | Sundhnúksgígar VIII | 1–2 Apr 2025 | 0.22 km² |
 | Sundhnúksgígar IX | 16 Jul – 5 Aug 2025 | 3.37 km² |
 
-## Commands
+## Open in RStudio
+
+1. Double-click `sundhnukur-lava-mapping.Rproj`. RStudio opens with this folder
+   as the working directory, so every path in the scripts works.
+2. First time only, install the packages in the Console:
+   `install.packages(c("terra", "sf", "rstac", "yaml", "jsonlite", "testthat"))`
+3. The satellite data are not in the repo. If `data/` has no `.tif` files, run
+   `scripts/01_download_data.R` first (open it, click **Source**; 10-20 min).
+4. Open `run_pipeline.R` and click **Source** to run everything (~1 min). You can
+   also open any single script in `scripts/` and click **Source**, in order 02, 03.
+   Results appear in `outputs/` (Files pane).
+
+To change a date or threshold, edit `config.yml`, save, and Source
+`run_pipeline.R` again.
+
+## Commands (terminal)
 
 Run from this folder (`final_project/reykjanes/`). Needs R with `terra`, `sf`,
 `rstac`, `yaml`, `jsonlite` and `testthat`.
@@ -21,6 +36,7 @@ Rscript run_pipeline.R download      # download all data first (adds 10-20 min)
 Rscript scripts/01_download_data.R outlines   # only re-download the official outlines
 Rscript tests/testthat.R             # unit tests on synthetic rasters only
 Rscript scripts/verify_outputs.R     # independent checks -> outputs/verification_report.md
+Rscript scripts/04_explain_steps.R   # optional: one picture per processing step
 ```
 
 All dates, windows and thresholds are in [config.yml](config.yml). Change them
@@ -42,6 +58,7 @@ scripts/
   02_lava_maps.R           change maps, lava maps, accuracy tables
   03_figures.R             slide figures and result figures
   verify_outputs.R         recomputes key numbers without R/ and checks the tables
+  04_explain_steps.R       optional: pictures of every processing step (outputs/figures/steps_*)
 tests/                     18 unit tests (40 checks) on small synthetic rasters
 data/                      downloaded inputs (about 1.6 GB)
 outputs/
